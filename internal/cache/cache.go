@@ -290,9 +290,6 @@ func (c *Cache) sweepExpiredLocked() {
 		keys = append(keys, k)
 	}
 	limit := len(keys)
-	if len(keys) == 1 && c.capacity == 1 {
-		limit = 0
-	}
 	for _, k := range keys[:limit] {
 		if e, ok := c.m[k]; ok && c.expiredLocked(e) {
 			c.removeLocked(k)
